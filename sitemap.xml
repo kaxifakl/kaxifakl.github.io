@@ -2,64 +2,64 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://kaxifa.eu.org/</loc>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1</priority>
+  </url>
+
+  <url>
+    <loc>https://kaxifa.eu.org/ChatGPT%E4%BC%9A%E5%91%98%E4%BB%A3%E5%85%85%E5%9B%BE%E6%96%87%E6%95%99%E7%A8%8B/</loc>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
     <loc>https://kaxifa.eu.org/AI%EF%BC%8C%E8%AE%A9%E6%88%91%E4%BB%AC%E4%BB%8E%E6%9C%80%E7%AE%80%E5%8D%95%E7%9A%84to-do-list%E5%BC%80%E5%A7%8B/</loc>
-    <lastmod>2026-12-14T12:59:37.126Z</lastmod>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://kaxifa.eu.org/WSL,VM,%E5%AE%89%E5%8D%93%E6%A8%A1%E6%8B%9F%E5%99%A8%E5%85%B1%E5%AD%98%E7%9A%84%E6%96%B9%E6%B3%95/</loc>
-    <lastmod>2026-12-14T12:59:37.127Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://kaxifa.eu.org/WSL%E4%BF%9D%E6%B4%BB%E6%96%B9%E6%B3%95/</loc>
-    <lastmod>2026-12-14T12:59:37.127Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://kaxifa.eu.org/%E5%9C%A8Trae%E4%B8%AD%E4%BD%BF%E7%94%A8UI%20UX%20Pro%20Max/</loc>
-    <lastmod>2026-12-14T12:59:37.127Z</lastmod>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://kaxifa.eu.org/%E5%93%88%E5%B8%8C%E7%AE%97%E6%B3%95/</loc>
-    <lastmod>2026-12-14T12:59:37.127Z</lastmod>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <url>
+    <loc>https://kaxifa.eu.org/%E5%9C%A8Trae%E4%B8%AD%E4%BD%BF%E7%94%A8UI%20UX%20Pro%20Max/</loc>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://kaxifa.eu.org/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%BF%85%E9%A1%BB%E6%90%9E%E6%87%82%E7%9A%84%E6%8D%A2%E8%A1%8C%E7%AC%A6/</loc>
-    <lastmod>2026-12-14T12:59:37.127Z</lastmod>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://kaxifa.eu.org/ChatGPT%E4%BC%9A%E5%91%98%E4%BB%A3%E5%85%85%E5%9B%BE%E6%96%87%E6%95%99%E7%A8%8B/</loc>
-    <lastmod>2026-12-14T12:59:37.127Z</lastmod>
+    <loc>https://kaxifa.eu.org/WSL%E4%BF%9D%E6%B4%BB%E6%96%B9%E6%B3%95/</loc>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://kaxifa.eu.org/tags/index.html</loc>
-    <lastmod>2026-12-14T12:59:36.252Z</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
-    <loc>https://kaxifa.eu.org/categories/index.html</loc>
-    <lastmod>2026-12-14T12:59:36.252Z</lastmod>
+    <loc>https://kaxifa.eu.org/about/</loc>
+    <lastmod>2026-12-23T16:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

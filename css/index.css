@@ -1899,7 +1899,7 @@ blockquote > :last-child {
   --hltools-bg: #e6ebf1;
   --hltools-color: #90a4ae;
   --hlnumber-bg: #f6f8fa;
-  --hlnumber-color: rgba(144,164,174,0.5);
+  --hlnumber-color: #546e7a;
   --hlscrollbar-bg: #dce4eb;
   --hlexpand-bg: linear-gradient(180deg, rgba(246,248,250,0.6), rgba(246,248,250,0.9));
 }
@@ -1909,7 +1909,7 @@ blockquote > :last-child {
   --hltools-bg: #1a1a1a;
   --hltools-color: #90a4ae;
   --hlnumber-bg: #171717;
-  --hlnumber-color: rgba(255,255,255,0.4);
+  --hlnumber-color: rgba(255,255,255,0.65);
   --hlscrollbar-bg: #1f1f1f;
   --hlexpand-bg: linear-gradient(180deg, rgba(23,23,23,0.6), rgba(23,23,23,0.9));
 }
@@ -5122,6 +5122,17 @@ figure.highlight pre .javascript .function {
 }
 #post .ads-wrap {
   margin: 40px 0;
+}
+#article-container p a,
+#article-container li a,
+#article-container blockquote a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+#article-container p a:hover,
+#article-container li a:hover,
+#article-container blockquote a:hover {
+  text-decoration: none;
 }
 .relatedPosts {
   margin-top: 40px;
