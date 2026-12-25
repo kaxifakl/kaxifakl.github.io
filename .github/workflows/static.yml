@@ -49,3 +49,59 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Notify IndexNow
+        env:
+          INDEXNOW_HOST: kaxifa.eu.org
+          INDEXNOW_KEY: 7e7ce6dff90f159c12e43118ff869c77
+        run: |
+          node --input-type=module -e '
+            const host = process.env.INDEXNOW_HOST;
+            const key = process.env.INDEXNOW_KEY;
+            const keyLocation = `https://${host}/${key}.txt`;
+            const sitemapUrl = `https://${host}/sitemap.xml`;
+            const endpoint = "https://api.indexnow.org/indexnow";
+            const sleep = ms => new Promise(r => setTimeout(r, ms));
+            const decode = s => s
+              .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+              .replace(/&quot;/g, "\"").replace(/&apos;/g, "\x27")
+              .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)))
+              .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)))
+              .replace(/&amp;/g, "&");
+
+            console.log("Waiting 20s for Pages CDN propagation...");
+            await sleep(20000);
+
+            let ok = false;
+            for (let i = 1; i <= 2; i++) {
+              const r = await fetch(keyLocation, { headers: { "Cache-Control": "no-cache" } });
+              const txt = r.ok ? (await r.text()).trim() : "";
+              if (r.ok && txt === key) { ok = true; break; }
+              console.warn(`Key check attempt ${i} failed (HTTP ${r.status})`);
+              if (i < 2) await sleep(15000);
+            }
+            if (!ok) throw new Error(`Key verification failed at ${keyLocation}`);
+
+            const sRes = await fetch(sitemapUrl, { headers: { "Cache-Control": "no-cache" } });
+            if (!sRes.ok) throw new Error(`Sitemap fetch failed (${sRes.status})`);
+            const xml = await sRes.text();
+            const urlList = [...new Set([...xml.matchAll(/<loc>\s*([\s\S]*?)\s*<\/loc>/gi)].map(m => decode(m[1].trim())).filter(Boolean))];
+            if (!urlList.length) throw new Error("No URLs found in sitemap.xml");
+
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json; charset=utf-8" },
+              body: JSON.stringify({ host, key, keyLocation, urlList })
+            });
+            const body = await res.text();
+            console.log(`IndexNow HTTP ${res.status} (${urlList.length} URLs)${body ? ": " + body : ""}`);
+            if (res.status !== 200 && res.status !== 202) process.exit(1);
+          '
