@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>加密与编码 分类文章 | 移动城堡</title>
+<meta name="author" content="kaxifa">
+
+<meta name="description" content="纯浏览器本地计算文本与文件的 MD5、SHA-1、SHA-256、SHA-512 及 HMAC 哈希值，支持官方校验值自动比对，以及 UTF-8 安全的 Base64 / URL / Unicode / HTML 实体编解码。">
+
+
+<meta name="keywords" content="在线哈希计算, MD5计算, SHA256在线, 文件校验值比对, HMAC计算, Base64编码解码, URL编码, Unicode转中文">
+
+
+<meta name="robots" content="noindex, follow">
+
+<meta name="theme-color" content="#08080a" id="meta-theme-color">
+<link rel="canonical" href="https://kaxifa.eu.org/tools/hash/">
+
+<link rel="shortcut icon" href="/img/favicon.ico">
+
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="加密与编码 分类文章">
+<meta property="og:url" content="https://kaxifa.eu.org/tools/hash/">
+<meta property="og:site_name" content="移动城堡">
+
+<meta property="og:description" content="纯浏览器本地计算文本与文件的 MD5、SHA-1、SHA-256、SHA-512 及 HMAC 哈希值，支持官方校验值自动比对，以及 UTF-8 安全的 Base64 / URL / Unicode / HTML 实体编解码。">
+
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="加密与编码 分类文章">
+
+<meta name="twitter:description" content="纯浏览器本地计算文本与文件的 MD5、SHA-1、SHA-256、SHA-512 及 HMAC 哈希值，支持官方校验值自动比对，以及 UTF-8 安全的 Base64 / URL / Unicode / HTML 实体编解码。">
+
+<meta name="twitter:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"哈希与编解码工具箱","description":"纯浏览器本地计算文本与文件的 MD5、SHA-1、SHA-256、SHA-512 及 HMAC 哈希值，支持官方校验值自动比对，以及 UTF-8 安全的 Base64 / URL / Unicode / HTML 实体编解码。","url":"https://kaxifa.eu.org/tools/hash/","applicationCategory":"DeveloperApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kaxifa.eu.org/"},{"@type":"ListItem","position":2,"name":"在线工具","item":"https://kaxifa.eu.org/tools/"},{"@type":"ListItem","position":3,"name":"哈希与编解码工具箱","item":"https://kaxifa.eu.org/tools/hash/"}]}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"拖拽大文件计算 SHA-256 会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。文件通过浏览器 File API 在本地内存直接读取，MD5 由内置纯 JS 实现，SHA 系列由浏览器原生 Web Crypto API 计算，全程不产生任何网络上传请求。"}},{"@type":"Question","name":"为什么 MD5 和 SHA-1 不建议用于密码存储？","acceptedAnswer":{"@type":"Answer","text":"MD5 和 SHA-1 已被证明存在碰撞漏洞，且计算速度极快，容易被彩虹表或 GPU 暴力破解。密码存储应使用 Argon2、bcrypt 或 scrypt 等带盐慢哈希算法。"}},{"@type":"Question","name":"这里的 Base64 编解码支持中文吗？","acceptedAnswer":{"@type":"Answer","text":"支持。原生 btoa/atob 直接处理中文会报错，本工具先经 TextEncoder/TextDecoder 进行 UTF-8 字节转换后再编解码，可正确处理中文、Emoji 与多行文本。"}},{"@type":"Question","name":"HMAC 密钥填写后会影响普通哈希吗？","acceptedAnswer":{"@type":"Answer","text":"不会。填写 HMAC 密钥后会在 MD5 / SHA 系列下方额外展示 HMAC-SHA256 与 HMAC-SHA512 结果，方便调试 Webhook 签名或 API 请求鉴权。"}}]}
+</script>
+
+
+
+<script>
+  (() => {
+    const saved = localStorage.getItem('castle-theme');
+    const theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#08080a' : '#f2f3f5');
+  })();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<link rel="stylesheet" href="/css/tools.css">
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRWZ43HMCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRWZ43HMCH');
+</script>
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3680600266359535" crossorigin="anonymous"></script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      
+        <img class="brand-avatar" src="/img/avatar.webp" alt="移动城堡" width="28" height="28">
+      
+      <span class="brand-name">移动城堡</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link is-active" href="/tools/">工具</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      
+      <button class="icon-btn search-trigger" id="search-trigger" type="button" aria-label="搜索文章" title="搜索 (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger-text">搜索</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+      
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    
+      <a class="mobile-nav-link" href="/">首页</a>
+    
+      <a class="mobile-nav-link" href="/archives/">归档</a>
+    
+      <a class="mobile-nav-link" href="/tags/">标签</a>
+    
+      <a class="mobile-nav-link" href="/tools/">工具</a>
+    
+      <a class="mobile-nav-link" href="/about/">关于</a>
+    
+  </div>
+</header>
+
+
+    <main class="site-main" id="site-main">
+      
+<div class="container tools-container">
+  <header class="tools-header">
+    <div class="post-breadcrumb">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/tools/">在线工具</a>
+      <span>/</span>
+      <span>哈希与编解码工具箱</span>
+    </div>
+    <h1 class="tool-page-title">哈希与编解码在线工具（MD5 / SHA-256 / 文件校验 / Base64）</h1>
+    
+      <p class="tool-page-desc">纯浏览器本地计算文本与文件的 MD5、SHA-1、SHA-256、SHA-512 及 HMAC 哈希值，支持官方校验值自动比对，以及 UTF-8 安全的 Base64 / URL / Unicode / HTML 实体编解码。</p>
+    
+    <div class="tool-badges">
+      <span class="tool-privacy-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        纯本地运行 · 数据不上传服务器
+      </span>
+      
+        <span class="tool-meta-chip">加密与编码</span>
+      
+      
+        <span class="tool-badge-accent">支持本地文件校验</span>
+      
+    </div>
+  </header>
+
+  <section class="tool-app" id="tool-app" data-tool-id="hash">
+    <noscript>
+      <p class="tool-noscript">该工具需要在浏览器中启用 JavaScript 才能运行。</p>
+    </noscript>
+  </section>
+
+  
+  <section class="tool-section tool-guide prose">
+    <h2 id="常见使用场景"><a href="#常见使用场景" class="headerlink" title="常见使用场景"></a>常见使用场景</h2><ul>
+<li><strong>安装包完整性校验</strong>：从官网下载系统镜像、软件安装包或压缩包后，直接拖入「文件哈希校验」面板，再粘贴官方公布的 MD5 &#x2F; SHA-256 值即可自动标绿比对，省去打开命令行输 <code>certutil</code> 或 <code>sha256sum</code> 的步骤。</li>
+<li><strong>Webhook 与接口签名调试</strong>：在「文本哈希」中填入可选的 HMAC 密钥，即可实时核对 <code>HMAC-SHA256</code> &#x2F; <code>HMAC-SHA512</code> 摘要，支持一键切换大小写。</li>
+<li><strong>UTF-8 安全编解码</strong>：处理接口参数中的中文 Base64、JWT 分段常用的 Base64 URL-Safe、URL 查询参数、<code>\uXXXX</code> 转义字符串与 HTML 实体字符。</li>
+</ul>
+<h2 id="算法选择建议"><a href="#算法选择建议" class="headerlink" title="算法选择建议"></a>算法选择建议</h2><table>
+<thead>
+<tr>
+<th align="left">算法</th>
+<th align="left">输出长度（Hex）</th>
+<th align="left">推荐用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">MD5</td>
+<td align="left">32 位</td>
+<td align="left">仅用于老系统兼容或非安全场景的快速文件指纹</td>
+</tr>
+<tr>
+<td align="left">SHA-1</td>
+<td align="left">40 位</td>
+<td align="left">仅用于历史系统校验（不建议新项目采用）</td>
+</tr>
+<tr>
+<td align="left">SHA-256</td>
+<td align="left">64 位</td>
+<td align="left">文件校验、数字摘要、Webhook HMAC 签名的主流选择</td>
+</tr>
+<tr>
+<td align="left">SHA-512</td>
+<td align="left">128 位</td>
+<td align="left">需要更高摘要强度的服务端签名或归档校验</td>
+</tr>
+</tbody></table>
+
+  </section>
+  
+
+  
+  <section class="tool-section tool-faq" aria-label="常见问题">
+    <h2 class="tool-section-title">常见问题</h2>
+    <div class="tool-faq-list">
+      
+      <details class="tool-faq-item">
+        <summary>拖拽大文件计算 SHA-256 会上传到服务器吗？</summary>
+        <div class="tool-faq-answer">不会。文件通过浏览器 File API 在本地内存直接读取，MD5 由内置纯 JS 实现，SHA 系列由浏览器原生 Web Crypto API 计算，全程不产生任何网络上传请求。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>为什么 MD5 和 SHA-1 不建议用于密码存储？</summary>
+        <div class="tool-faq-answer">MD5 和 SHA-1 已被证明存在碰撞漏洞，且计算速度极快，容易被彩虹表或 GPU 暴力破解。密码存储应使用 Argon2、bcrypt 或 scrypt 等带盐慢哈希算法。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>这里的 Base64 编解码支持中文吗？</summary>
+        <div class="tool-faq-answer">支持。原生 btoa/atob 直接处理中文会报错，本工具先经 TextEncoder/TextDecoder 进行 UTF-8 字节转换后再编解码，可正确处理中文、Emoji 与多行文本。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>HMAC 密钥填写后会影响普通哈希吗？</summary>
+        <div class="tool-faq-answer">不会。填写 HMAC 密钥后会在 MD5 / SHA 系列下方额外展示 HMAC-SHA256 与 HMAC-SHA512 结果，方便调试 Webhook 签名或 API 请求鉴权。</div>
+      </details>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="tool-section" aria-label="配套技术文章">
+    <h2 class="tool-section-title">配套技术文章</h2>
+    <div class="tool-related-grid">
+      
+      <a class="tool-related-card" href="/%E5%93%88%E5%B8%8C%E7%AE%97%E6%B3%95/">
+        <span class="tool-related-label">推荐阅读</span>
+        <span class="tool-related-title">哈希算法</span>
+      </a>
+      
+      <a class="tool-related-card" href="/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%BF%85%E9%A1%BB%E6%90%9E%E6%87%82%E7%9A%84%E6%8D%A2%E8%A1%8C%E7%AC%A6/">
+        <span class="tool-related-label">推荐阅读</span>
+        <span class="tool-related-title">程序员必须搞懂的换行符</span>
+      </a>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="tool-section" aria-label="更多在线工具">
+    <div class="tool-section-head">
+      <h2 class="tool-section-title">更多在线工具</h2>
+      <a class="tool-more-link" href="/tools/">查看全部 →</a>
+    </div>
+    <div class="tool-related-grid">
+      
+      <a class="tool-related-card" href="/tools/newline/">
+        <span class="tool-related-label">文本与编码</span>
+        <span class="tool-related-title">换行符与不可见字符转换</span>
+      </a>
+      
+      <a class="tool-related-card" href="/tools/json/">
+        <span class="tool-related-label">数据与开发</span>
+        <span class="tool-related-title">JSON 格式化与类型生成</span>
+      </a>
+      
+      <a class="tool-related-card" href="/tools/jwt/">
+        <span class="tool-related-label">加密与编码</span>
+        <span class="tool-related-title">JWT 本地解析与验签</span>
+      </a>
+      
+    </div>
+  </section>
+  
+</div>
+
+<script src="/js/tools/common.js" defer></script>
+<script src="/js/tools/hash.js" defer></script>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span>&copy; 2025 - 2026 kaxifa</span>
+      <span class="footer-dot">·</span>
+      <span>移动城堡</span>
+    </div>
+    <div class="footer-right">
+      
+        <a href="https://github.com/kaxifakl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      
+      <a href="/sitemap.xml">Sitemap</a>
+      <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">回到顶部 ↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  
+<div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="搜索文章标题、标签或正文内容..." autocomplete="off" spellcheck="false">
+      <button type="button" class="search-esc" id="search-close">ESC</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">输入关键词开始搜索，支持方向键选择、回车跳转</div>
+    </div>
+  </div>
+</div>
+
+
+  
+<div class="lightbox-overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    </svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+  </button>
+  <figure class="lightbox-stage">
+    <img id="lightbox-img" alt="图片预览">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"></path>
+    </svg>
+  </button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+
+
+  <script>
+    window.CASTLE_CONFIG = {
+      root: '/',
+      searchUrl: '/search.json',
+      viewsEnable: true,
+      viewsNamespace: 'kaxifa-eu-org',
+      giscusDark: 'dark_dimmed',
+      giscusLight: 'light'
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

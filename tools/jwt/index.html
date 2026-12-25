@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>加密与编码 分类文章 | 移动城堡</title>
+<meta name="author" content="kaxifa">
+
+<meta name="description" content="纯浏览器本地解析 JWT（JSON Web Token）的 Header 与 Payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 HS256/HS384/HS512 本地签名校验。">
+
+
+<meta name="keywords" content="JWT解析, JWT在线解码, JWT验签, HS256校验, JWT过期时间查看, JSON Web Token调试">
+
+
+<meta name="robots" content="noindex, follow">
+
+<meta name="theme-color" content="#08080a" id="meta-theme-color">
+<link rel="canonical" href="https://kaxifa.eu.org/tools/jwt/">
+
+<link rel="shortcut icon" href="/img/favicon.ico">
+
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="加密与编码 分类文章">
+<meta property="og:url" content="https://kaxifa.eu.org/tools/jwt/">
+<meta property="og:site_name" content="移动城堡">
+
+<meta property="og:description" content="纯浏览器本地解析 JWT（JSON Web Token）的 Header 与 Payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 HS256/HS384/HS512 本地签名校验。">
+
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="加密与编码 分类文章">
+
+<meta name="twitter:description" content="纯浏览器本地解析 JWT（JSON Web Token）的 Header 与 Payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 HS256/HS384/HS512 本地签名校验。">
+
+<meta name="twitter:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JWT 本地解析与验签","description":"纯浏览器本地解析 JWT（JSON Web Token）的 Header 与 Payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 HS256/HS384/HS512 本地签名校验。","url":"https://kaxifa.eu.org/tools/jwt/","applicationCategory":"DeveloperApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kaxifa.eu.org/"},{"@type":"ListItem","position":2,"name":"在线工具","item":"https://kaxifa.eu.org/tools/"},{"@type":"ListItem","position":3,"name":"JWT 本地解析与验签","item":"https://kaxifa.eu.org/tools/jwt/"}]}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么建议只在纯本地工具里解析 JWT？","acceptedAnswer":{"@type":"Answer","text":"很多生产环境的 JWT 虽然只包含会话标识，但也可能携带用户邮箱、角色、租户 ID 等敏感信息；如果粘贴到有后端日志的在线网站，存在泄漏风险。本工具 100% 在本地浏览器解码与验签，绝不联网上传。"}},{"@type":"Question","name":"解析 JWT 是否需要提供 Secret 密钥？","acceptedAnswer":{"@type":"Answer","text":"不需要。JWT 的 Header 和 Payload 只是经过 Base64URL 编码（而非加密），任何人都可以直接解码查看内容；只有需要确认 Token 是否被篡改时，才需要填写 Secret 进行验签。"}},{"@type":"Question","name":"为什么不支持 RS256 / ES256 本地验签？","acceptedAnswer":{"@type":"Answer","text":"当前版本的验签面板聚焦于对称算法 HS256 / HS384 / HS512（使用浏览器原生 Web Crypto HMAC 实现）。如果 Token 使用 RS256 或 ES256，本工具仍可正常解码 Header、Payload 和过期时间。"}},{"@type":"Question","name":"粘贴时带了 Bearer 前缀怎么办？","acceptedAnswer":{"@type":"Answer","text":"可以直接粘贴完整的 Authorization 请求头值（如 Bearer eyJ...），工具会自动剥离 Bearer 前缀后再进行分段解析。"}}]}
+</script>
+
+
+
+<script>
+  (() => {
+    const saved = localStorage.getItem('castle-theme');
+    const theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#08080a' : '#f2f3f5');
+  })();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<link rel="stylesheet" href="/css/tools.css">
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRWZ43HMCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRWZ43HMCH');
+</script>
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3680600266359535" crossorigin="anonymous"></script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      
+        <img class="brand-avatar" src="/img/avatar.webp" alt="移动城堡" width="28" height="28">
+      
+      <span class="brand-name">移动城堡</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link is-active" href="/tools/">工具</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      
+      <button class="icon-btn search-trigger" id="search-trigger" type="button" aria-label="搜索文章" title="搜索 (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger-text">搜索</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+      
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    
+      <a class="mobile-nav-link" href="/">首页</a>
+    
+      <a class="mobile-nav-link" href="/archives/">归档</a>
+    
+      <a class="mobile-nav-link" href="/tags/">标签</a>
+    
+      <a class="mobile-nav-link" href="/tools/">工具</a>
+    
+      <a class="mobile-nav-link" href="/about/">关于</a>
+    
+  </div>
+</header>
+
+
+    <main class="site-main" id="site-main">
+      
+<div class="container tools-container">
+  <header class="tools-header">
+    <div class="post-breadcrumb">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/tools/">在线工具</a>
+      <span>/</span>
+      <span>JWT 本地解析与验签</span>
+    </div>
+    <h1 class="tool-page-title">JWT 本地解析与 HMAC 验签工具（Token 不出浏览器）</h1>
+    
+      <p class="tool-page-desc">纯浏览器本地解析 JWT（JSON Web Token）的 Header 与 Payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 HS256/HS384/HS512 本地签名校验。</p>
+    
+    <div class="tool-badges">
+      <span class="tool-privacy-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        纯本地运行 · 数据不上传服务器
+      </span>
+      
+        <span class="tool-meta-chip">加密与编码</span>
+      
+      
+        <span class="tool-badge-accent">Token 不出本地</span>
+      
+    </div>
+  </header>
+
+  <section class="tool-app" id="tool-app" data-tool-id="jwt">
+    <noscript>
+      <p class="tool-noscript">该工具需要在浏览器中启用 JavaScript 才能运行。</p>
+    </noscript>
+  </section>
+
+  
+  <section class="tool-section tool-guide prose">
+    <h2 id="理解-JWT-的三段式结构"><a href="#理解-JWT-的三段式结构" class="headerlink" title="理解 JWT 的三段式结构"></a>理解 JWT 的三段式结构</h2><p>标准 JWT 由英文句点 <code>.</code> 分隔的三部分组成，本工具会用不同颜色高亮区分：</p>
+<ol>
+<li><strong>Header（红色）</strong>：声明签名算法（如 <code>HS256</code>、<code>RS256</code>）和令牌类型（<code>JWT</code>）。</li>
+<li><strong>Payload（紫色）</strong>：存放标准声明（<code>iss</code>、<code>sub</code>、<code>aud</code>、<code>exp</code>、<code>nbf</code>、<code>iat</code>、<code>jti</code>）及业务自定义字段。<strong>注意不要在 Payload 中存放密码或机密信息</strong>。</li>
+<li><strong>Signature（蓝色）</strong>：服务端对前两段 Base64URL 字符串的签名结果，用于防止客户端篡改内容。</li>
+</ol>
+<p>点击「填入示例 Token」会自动使用浏览器原生 Web Crypto 生成一份包含当前时间的有效 <code>HS256</code> 示例令牌（密钥为 <code>castle-demo-secret</code>），方便你立即体验过期状态识别和本地验签流程。</p>
+
+  </section>
+  
+
+  
+  <section class="tool-section tool-faq" aria-label="常见问题">
+    <h2 class="tool-section-title">常见问题</h2>
+    <div class="tool-faq-list">
+      
+      <details class="tool-faq-item">
+        <summary>为什么建议只在纯本地工具里解析 JWT？</summary>
+        <div class="tool-faq-answer">很多生产环境的 JWT 虽然只包含会话标识，但也可能携带用户邮箱、角色、租户 ID 等敏感信息；如果粘贴到有后端日志的在线网站，存在泄漏风险。本工具 100% 在本地浏览器解码与验签，绝不联网上传。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>解析 JWT 是否需要提供 Secret 密钥？</summary>
+        <div class="tool-faq-answer">不需要。JWT 的 Header 和 Payload 只是经过 Base64URL 编码（而非加密），任何人都可以直接解码查看内容；只有需要确认 Token 是否被篡改时，才需要填写 Secret 进行验签。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>为什么不支持 RS256 / ES256 本地验签？</summary>
+        <div class="tool-faq-answer">当前版本的验签面板聚焦于对称算法 HS256 / HS384 / HS512（使用浏览器原生 Web Crypto HMAC 实现）。如果 Token 使用 RS256 或 ES256，本工具仍可正常解码 Header、Payload 和过期时间。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>粘贴时带了 Bearer 前缀怎么办？</summary>
+        <div class="tool-faq-answer">可以直接粘贴完整的 Authorization 请求头值（如 Bearer eyJ...），工具会自动剥离 Bearer 前缀后再进行分段解析。</div>
+      </details>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="tool-section" aria-label="配套技术文章">
+    <h2 class="tool-section-title">配套技术文章</h2>
+    <div class="tool-related-grid">
+      
+      <a class="tool-related-card" href="/%E5%93%88%E5%B8%8C%E7%AE%97%E6%B3%95/">
+        <span class="tool-related-label">推荐阅读</span>
+        <span class="tool-related-title">哈希算法</span>
+      </a>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="tool-section" aria-label="更多在线工具">
+    <div class="tool-section-head">
+      <h2 class="tool-section-title">更多在线工具</h2>
+      <a class="tool-more-link" href="/tools/">查看全部 →</a>
+    </div>
+    <div class="tool-related-grid">
+      
+      <a class="tool-related-card" href="/tools/hash/">
+        <span class="tool-related-label">加密与编码</span>
+        <span class="tool-related-title">哈希与编解码工具箱</span>
+      </a>
+      
+      <a class="tool-related-card" href="/tools/newline/">
+        <span class="tool-related-label">文本与编码</span>
+        <span class="tool-related-title">换行符与不可见字符转换</span>
+      </a>
+      
+      <a class="tool-related-card" href="/tools/json/">
+        <span class="tool-related-label">数据与开发</span>
+        <span class="tool-related-title">JSON 格式化与类型生成</span>
+      </a>
+      
+    </div>
+  </section>
+  
+</div>
+
+<script src="/js/tools/common.js" defer></script>
+<script src="/js/tools/jwt.js" defer></script>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span>&copy; 2025 - 2026 kaxifa</span>
+      <span class="footer-dot">·</span>
+      <span>移动城堡</span>
+    </div>
+    <div class="footer-right">
+      
+        <a href="https://github.com/kaxifakl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      
+      <a href="/sitemap.xml">Sitemap</a>
+      <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">回到顶部 ↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  
+<div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="搜索文章标题、标签或正文内容..." autocomplete="off" spellcheck="false">
+      <button type="button" class="search-esc" id="search-close">ESC</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">输入关键词开始搜索，支持方向键选择、回车跳转</div>
+    </div>
+  </div>
+</div>
+
+
+  
+<div class="lightbox-overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    </svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+  </button>
+  <figure class="lightbox-stage">
+    <img id="lightbox-img" alt="图片预览">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"></path>
+    </svg>
+  </button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+
+
+  <script>
+    window.CASTLE_CONFIG = {
+      root: '/',
+      searchUrl: '/search.json',
+      viewsEnable: true,
+      viewsNamespace: 'kaxifa-eu-org',
+      giscusDark: 'dark_dimmed',
+      giscusLight: 'light'
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

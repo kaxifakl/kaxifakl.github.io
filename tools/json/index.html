@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>数据与开发 分类文章 | 移动城堡</title>
+<meta name="author" content="kaxifa">
+
+<meta name="description" content="纯前端在线 JSON 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 TypeScript Interface 与 Go Struct 代码，数据不上传服务器。">
+
+
+<meta name="keywords" content="JSON格式化, JSON校验, JSON压缩, JSON转TypeScript, JSON转GoStruct, JSON去转义, JSON报错定位">
+
+
+<meta name="robots" content="noindex, follow">
+
+<meta name="theme-color" content="#08080a" id="meta-theme-color">
+<link rel="canonical" href="https://kaxifa.eu.org/tools/json/">
+
+<link rel="shortcut icon" href="/img/favicon.ico">
+
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="数据与开发 分类文章">
+<meta property="og:url" content="https://kaxifa.eu.org/tools/json/">
+<meta property="og:site_name" content="移动城堡">
+
+<meta property="og:description" content="纯前端在线 JSON 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 TypeScript Interface 与 Go Struct 代码，数据不上传服务器。">
+
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据与开发 分类文章">
+
+<meta name="twitter:description" content="纯前端在线 JSON 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 TypeScript Interface 与 Go Struct 代码，数据不上传服务器。">
+
+<meta name="twitter:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"JSON 格式化与类型生成","description":"纯前端在线 JSON 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 TypeScript Interface 与 Go Struct 代码，数据不上传服务器。","url":"https://kaxifa.eu.org/tools/json/","applicationCategory":"DeveloperApplication","operatingSystem":"All","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kaxifa.eu.org/"},{"@type":"ListItem","position":2,"name":"在线工具","item":"https://kaxifa.eu.org/tools/"},{"@type":"ListItem","position":3,"name":"JSON 格式化与类型生成","item":"https://kaxifa.eu.org/tools/json/"}]}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"粘贴包含敏感接口返回数据的 JSON 安全吗？","acceptedAnswer":{"@type":"Answer","text":"安全。全部解析、校验、排序和代码生成逻辑都在浏览器本地执行，不会向任何后端或第三方发送数据。"}},{"@type":"Question","name":"JSON 语法报错时能定位到具体行列吗？","acceptedAnswer":{"@type":"Answer","text":"可以。工具会实时校验输入并在顶部状态栏提示根类型、键数量、最大深度与字节数；出错时会解析引擎抛出的位置信息并换算为大约的行号与列号。"}},{"@type":"Question","name":"生成的 TypeScript / Go 类型需要手动微调吗？","acceptedAnswer":{"@type":"Answer","text":"工具会根据当前样本值自动推断基础类型、嵌套对象与数组类型（例如整数推断为 Go 的 int，小数为 float64，null 为 TypeScript 的 unknown）。如果接口存在可选字段或枚举联合类型，建议再根据文档补全。"}},{"@type":"Question","name":"什么是转义和去转义？","acceptedAnswer":{"@type":"Answer","text":"调试日志或配置文件时经常遇到把 JSON 当作字符串嵌套的情况（包含大量 \\\" 反斜杠）。使用「去转义」可以一键还原成可读文本，「转义」则可将普通多行 JSON 编码成单行字符串字面量。"}}]}
+</script>
+
+
+
+<script>
+  (() => {
+    const saved = localStorage.getItem('castle-theme');
+    const theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#08080a' : '#f2f3f5');
+  })();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<link rel="stylesheet" href="/css/tools.css">
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRWZ43HMCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRWZ43HMCH');
+</script>
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3680600266359535" crossorigin="anonymous"></script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      
+        <img class="brand-avatar" src="/img/avatar.webp" alt="移动城堡" width="28" height="28">
+      
+      <span class="brand-name">移动城堡</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link is-active" href="/tools/">工具</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      
+      <button class="icon-btn search-trigger" id="search-trigger" type="button" aria-label="搜索文章" title="搜索 (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger-text">搜索</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+      
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    
+      <a class="mobile-nav-link" href="/">首页</a>
+    
+      <a class="mobile-nav-link" href="/archives/">归档</a>
+    
+      <a class="mobile-nav-link" href="/tags/">标签</a>
+    
+      <a class="mobile-nav-link" href="/tools/">工具</a>
+    
+      <a class="mobile-nav-link" href="/about/">关于</a>
+    
+  </div>
+</header>
+
+
+    <main class="site-main" id="site-main">
+      
+<div class="container tools-container">
+  <header class="tools-header">
+    <div class="post-breadcrumb">
+      <a href="/">首页</a>
+      <span>/</span>
+      <a href="/tools/">在线工具</a>
+      <span>/</span>
+      <span>JSON 格式化与类型生成</span>
+    </div>
+    <h1 class="tool-page-title">JSON 格式化、校验与 TypeScript / Go 类型生成器</h1>
+    
+      <p class="tool-page-desc">纯前端在线 JSON 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 TypeScript Interface 与 Go Struct 代码，数据不上传服务器。</p>
+    
+    <div class="tool-badges">
+      <span class="tool-privacy-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        纯本地运行 · 数据不上传服务器
+      </span>
+      
+        <span class="tool-meta-chip">数据与开发</span>
+      
+      
+        <span class="tool-badge-accent">纯本地零依赖</span>
+      
+    </div>
+  </header>
+
+  <section class="tool-app" id="tool-app" data-tool-id="json">
+    <noscript>
+      <p class="tool-noscript">该工具需要在浏览器中启用 JavaScript 才能运行。</p>
+    </noscript>
+  </section>
+
+  
+  <section class="tool-section tool-guide prose">
+    <h2 id="常用操作说明"><a href="#常用操作说明" class="headerlink" title="常用操作说明"></a>常用操作说明</h2><ul>
+<li><strong>格式化与压缩</strong>：支持 2 空格、4 空格缩进美化以及单行压缩，便于粘贴到配置文件或接口请求体中。</li>
+<li><strong>键名排序</strong>：递归按字母顺序排列所有对象键名，方便在对比两份配置或接口快照前先消除字段顺序差异。</li>
+<li><strong>类型代码生成</strong>：粘贴一份接口返回样例，一键生成可直接复制到项目里的 <code>export interface</code>（TypeScript）或带 <code>json:&quot;...&quot;</code> 标签的 <code>struct</code>（Go），减少手写样板代码。</li>
+<li><strong>常见 JSON 报错提醒</strong>：标准 JSON 不允许对象&#x2F;数组末尾带多余逗号、不允许使用单引号包裹键名或字符串、也不支持 <code>//</code> 注释。</li>
+</ul>
+
+  </section>
+  
+
+  
+  <section class="tool-section tool-faq" aria-label="常见问题">
+    <h2 class="tool-section-title">常见问题</h2>
+    <div class="tool-faq-list">
+      
+      <details class="tool-faq-item">
+        <summary>粘贴包含敏感接口返回数据的 JSON 安全吗？</summary>
+        <div class="tool-faq-answer">安全。全部解析、校验、排序和代码生成逻辑都在浏览器本地执行，不会向任何后端或第三方发送数据。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>JSON 语法报错时能定位到具体行列吗？</summary>
+        <div class="tool-faq-answer">可以。工具会实时校验输入并在顶部状态栏提示根类型、键数量、最大深度与字节数；出错时会解析引擎抛出的位置信息并换算为大约的行号与列号。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>生成的 TypeScript / Go 类型需要手动微调吗？</summary>
+        <div class="tool-faq-answer">工具会根据当前样本值自动推断基础类型、嵌套对象与数组类型（例如整数推断为 Go 的 int，小数为 float64，null 为 TypeScript 的 unknown）。如果接口存在可选字段或枚举联合类型，建议再根据文档补全。</div>
+      </details>
+      
+      <details class="tool-faq-item">
+        <summary>什么是转义和去转义？</summary>
+        <div class="tool-faq-answer">调试日志或配置文件时经常遇到把 JSON 当作字符串嵌套的情况（包含大量 \&#34; 反斜杠）。使用「去转义」可以一键还原成可读文本，「转义」则可将普通多行 JSON 编码成单行字符串字面量。</div>
+      </details>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="tool-section" aria-label="配套技术文章">
+    <h2 class="tool-section-title">配套技术文章</h2>
+    <div class="tool-related-grid">
+      
+      <a class="tool-related-card" href="/%E7%A8%8B%E5%BA%8F%E5%91%98%E5%BF%85%E9%A1%BB%E6%90%9E%E6%87%82%E7%9A%84%E6%8D%A2%E8%A1%8C%E7%AC%A6/">
+        <span class="tool-related-label">推荐阅读</span>
+        <span class="tool-related-title">程序员必须搞懂的换行符</span>
+      </a>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="tool-section" aria-label="更多在线工具">
+    <div class="tool-section-head">
+      <h2 class="tool-section-title">更多在线工具</h2>
+      <a class="tool-more-link" href="/tools/">查看全部 →</a>
+    </div>
+    <div class="tool-related-grid">
+      
+      <a class="tool-related-card" href="/tools/hash/">
+        <span class="tool-related-label">加密与编码</span>
+        <span class="tool-related-title">哈希与编解码工具箱</span>
+      </a>
+      
+      <a class="tool-related-card" href="/tools/newline/">
+        <span class="tool-related-label">文本与编码</span>
+        <span class="tool-related-title">换行符与不可见字符转换</span>
+      </a>
+      
+      <a class="tool-related-card" href="/tools/jwt/">
+        <span class="tool-related-label">加密与编码</span>
+        <span class="tool-related-title">JWT 本地解析与验签</span>
+      </a>
+      
+    </div>
+  </section>
+  
+</div>
+
+<script src="/js/tools/common.js" defer></script>
+<script src="/js/tools/json.js" defer></script>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span>&copy; 2025 - 2026 kaxifa</span>
+      <span class="footer-dot">·</span>
+      <span>移动城堡</span>
+    </div>
+    <div class="footer-right">
+      
+        <a href="https://github.com/kaxifakl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      
+      <a href="/sitemap.xml">Sitemap</a>
+      <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">回到顶部 ↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  
+<div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="搜索文章标题、标签或正文内容..." autocomplete="off" spellcheck="false">
+      <button type="button" class="search-esc" id="search-close">ESC</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">输入关键词开始搜索，支持方向键选择、回车跳转</div>
+    </div>
+  </div>
+</div>
+
+
+  
+<div class="lightbox-overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    </svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+  </button>
+  <figure class="lightbox-stage">
+    <img id="lightbox-img" alt="图片预览">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"></path>
+    </svg>
+  </button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+
+
+  <script>
+    window.CASTLE_CONFIG = {
+      root: '/',
+      searchUrl: '/search.json',
+      viewsEnable: true,
+      viewsNamespace: 'kaxifa-eu-org',
+      giscusDark: 'dark_dimmed',
+      giscusLight: 'light'
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

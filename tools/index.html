@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>在线开发小工具 | 移动城堡</title>
+<meta name="author" content="kaxifa">
+
+<meta name="description" content="移动城堡精选的纯前端开发者在线工具箱：包含哈希与编解码、换行符与不可见字符检测转换、JSON 格式化与类型生成、JWT 本地解析与验签，所有计算均在浏览器本地完成，不上传服务器。">
+
+
+<meta name="keywords" content="在线工具, 开发者工具, 纯前端工具, 哈希计算, 换行符转换, JSON格式化, JWT解析">
+
+
+<meta name="theme-color" content="#08080a" id="meta-theme-color">
+<link rel="canonical" href="https://kaxifa.eu.org/tools/">
+
+<link rel="shortcut icon" href="/img/favicon.ico">
+
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="在线开发小工具">
+<meta property="og:url" content="https://kaxifa.eu.org/tools/">
+<meta property="og:site_name" content="移动城堡">
+
+<meta property="og:description" content="移动城堡精选的纯前端开发者在线工具箱：包含哈希与编解码、换行符与不可见字符检测转换、JSON 格式化与类型生成、JWT 本地解析与验签，所有计算均在浏览器本地完成，不上传服务器。">
+
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在线开发小工具">
+
+<meta name="twitter:description" content="移动城堡精选的纯前端开发者在线工具箱：包含哈希与编解码、换行符与不可见字符检测转换、JSON 格式化与类型生成、JWT 本地解析与验签，所有计算均在浏览器本地完成，不上传服务器。">
+
+<meta name="twitter:image" content="https://kaxifa.eu.org/img/og/default.jpg">
+
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"在线开发小工具","description":"移动城堡精选的纯前端开发者在线工具箱：包含哈希与编解码、换行符与不可见字符检测转换、JSON 格式化与类型生成、JWT 本地解析与验签，所有计算均在浏览器本地完成，不上传服务器。","url":"https://kaxifa.eu.org/tools/","inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://kaxifa.eu.org/"},{"@type":"ListItem","position":2,"name":"在线工具","item":"https://kaxifa.eu.org/tools/"}]}
+</script>
+
+
+<script>
+  (() => {
+    const saved = localStorage.getItem('castle-theme');
+    const theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#08080a' : '#f2f3f5');
+  })();
+</script>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<link rel="stylesheet" href="/css/tools.css">
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CRWZ43HMCH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CRWZ43HMCH');
+</script>
+
+
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3680600266359535" crossorigin="anonymous"></script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+  <div class="top-glow" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      
+        <img class="brand-avatar" src="/img/avatar.webp" alt="移动城堡" width="28" height="28">
+      
+      <span class="brand-name">移动城堡</span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link is-active" href="/tools/">工具</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      
+      <button class="icon-btn search-trigger" id="search-trigger" type="button" aria-label="搜索文章" title="搜索 (Ctrl+K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger-text">搜索</span>
+        <kbd class="search-kbd">⌘K</kbd>
+      </button>
+      
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    
+      <a class="mobile-nav-link" href="/">首页</a>
+    
+      <a class="mobile-nav-link" href="/archives/">归档</a>
+    
+      <a class="mobile-nav-link" href="/tags/">标签</a>
+    
+      <a class="mobile-nav-link" href="/tools/">工具</a>
+    
+      <a class="mobile-nav-link" href="/about/">关于</a>
+    
+  </div>
+</header>
+
+
+    <main class="site-main" id="site-main">
+      
+<div class="container tools-container">
+  <header class="tools-header">
+    <div class="post-breadcrumb">
+      <a href="/">首页</a>
+      <span>/</span>
+      <span>在线工具</span>
+    </div>
+    <h1 class="tool-page-title">在线开发小工具</h1>
+    
+      <p class="tool-page-desc">移动城堡精选的纯前端开发者在线工具箱：包含哈希与编解码、换行符与不可见字符检测转换、JSON 格式化与类型生成、JWT 本地解析与验签，所有计算均在浏览器本地完成，不上传服务器。</p>
+    
+    <div class="tool-badges">
+      <span class="tool-privacy-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        纯浏览器本地运行 · 数据不上传服务器 · 无广告
+      </span>
+      <span class="tool-meta-chip">共 4 个工具</span>
+    </div>
+  </header>
+
+  <div class="tools-filter-bar">
+    <div class="tools-cat-pills" role="tablist" aria-label="工具分类筛选">
+      <button type="button" class="tools-cat-pill is-active" role="tab" aria-selected="true" data-cat="all">全部</button>
+      
+        <button type="button" class="tools-cat-pill" role="tab" aria-selected="false" data-cat="加密与编码">加密与编码</button>
+      
+        <button type="button" class="tools-cat-pill" role="tab" aria-selected="false" data-cat="文本与编码">文本与编码</button>
+      
+        <button type="button" class="tools-cat-pill" role="tab" aria-selected="false" data-cat="数据与开发">数据与开发</button>
+      
+    </div>
+    <div class="tools-search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+      <input type="search" id="tools-filter-input" class="tools-search-input" placeholder="筛选工具（如 MD5、CRLF、JSON、JWT）" autocomplete="off" aria-label="筛选工具">
+    </div>
+  </div>
+
+  <div class="tools-grid" id="tools-grid">
+    
+    <a class="tool-card" href="/tools/hash/" data-cat="加密与编码" data-search="哈希与编解码工具箱 哈希与编解码在线工具（md5 / sha-256 / 文件校验 / base64） 加密与编码 纯浏览器本地计算文本与文件的 md5、sha-1、sha-256、sha-512 及 hmac 哈希值，支持官方校验值自动比对，以及 utf-8 安全的 base64 / url / unicode / html 实体编解码。 在线哈希计算, md5计算, sha256在线, 文件校验值比对, hmac计算, base64编码解码, url编码, unicode转中文">
+      <div class="tool-card-top">
+        <span class="tool-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div class="tool-card-badges">
+          
+            <span class="tool-meta-chip">加密与编码</span>
+          
+          
+            <span class="tool-badge-accent">支持本地文件校验</span>
+          
+        </div>
+      </div>
+      <h2 class="tool-card-title">哈希与编解码工具箱</h2>
+      <p class="tool-card-desc">纯浏览器本地计算文本与文件的 MD5、SHA-1、SHA-256、SHA-512 及 HMAC 哈希值，支持官方校验值自动比对，以及 UTF-8 安全的 Base64 / URL / Unicode / HTML 实体编解码。</p>
+      <span class="tool-card-action">打开工具 →</span>
+    </a>
+    
+    <a class="tool-card" href="/tools/newline/" data-cat="文本与编码" data-search="换行符与不可见字符转换 换行符与不可见字符在线检测转换器（crlf / lf / bom） 文本与编码 在线可视化高亮 crlf、lf、cr、tab、utf-8 bom 与零宽字符，支持本地文本文件精确检测、一键互转换行符、清理隐藏字符并保留原始字节导出下载。 换行符转换, crlf转lf, lf转crlf, 不可见字符检测, bom去除, 零宽字符检测, shell脚本换行符报错">
+      <div class="tool-card-top">
+        <span class="tool-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/>
+          </svg>
+        </span>
+        <div class="tool-card-badges">
+          
+            <span class="tool-meta-chip">文本与编码</span>
+          
+          
+            <span class="tool-badge-accent">保留原始字节</span>
+          
+        </div>
+      </div>
+      <h2 class="tool-card-title">换行符与不可见字符转换</h2>
+      <p class="tool-card-desc">在线可视化高亮 CRLF、LF、CR、Tab、UTF-8 BOM 与零宽字符，支持本地文本文件精确检测、一键互转换行符、清理隐藏字符并保留原始字节导出下载。</p>
+      <span class="tool-card-action">打开工具 →</span>
+    </a>
+    
+    <a class="tool-card" href="/tools/json/" data-cat="数据与开发" data-search="json 格式化与类型生成 json 格式化、校验与 typescript / go 类型生成器 数据与开发 纯前端在线 json 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 typescript interface 与 go struct 代码，数据不上传服务器。 json格式化, json校验, json压缩, json转typescript, json转gostruct, json去转义, json报错定位">
+      <div class="tool-card-top">
+        <span class="tool-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>
+          </svg>
+        </span>
+        <div class="tool-card-badges">
+          
+            <span class="tool-meta-chip">数据与开发</span>
+          
+          
+            <span class="tool-badge-accent">纯本地零依赖</span>
+          
+        </div>
+      </div>
+      <h2 class="tool-card-title">JSON 格式化与类型生成</h2>
+      <p class="tool-card-desc">纯前端在线 JSON 格式化、压缩、语法错误行列定位、键名排序、字符串转义与去转义，并支持一键生成 TypeScript Interface 与 Go Struct 代码，数据不上传服务器。</p>
+      <span class="tool-card-action">打开工具 →</span>
+    </a>
+    
+    <a class="tool-card" href="/tools/jwt/" data-cat="加密与编码" data-search="jwt 本地解析与验签 jwt 本地解析与 hmac 验签工具（token 不出浏览器） 加密与编码 纯浏览器本地解析 jwt（json web token）的 header 与 payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 hs256/hs384/hs512 本地签名校验。 jwt解析, jwt在线解码, jwt验签, hs256校验, jwt过期时间查看, json web token调试">
+      <div class="tool-card-top">
+        <span class="tool-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </span>
+        <div class="tool-card-badges">
+          
+            <span class="tool-meta-chip">加密与编码</span>
+          
+          
+            <span class="tool-badge-accent">Token 不出本地</span>
+          
+        </div>
+      </div>
+      <h2 class="tool-card-title">JWT 本地解析与验签</h2>
+      <p class="tool-card-desc">纯浏览器本地解析 JWT（JSON Web Token）的 Header 与 Payload，自动将 iat/nbf/exp 时间戳换算为本地时间并标注是否过期，支持 HS256/HS384/HS512 本地签名校验。</p>
+      <span class="tool-card-action">打开工具 →</span>
+    </a>
+    
+  </div>
+
+  <div class="tools-empty" id="tools-empty" hidden>未找到匹配的工具，试试换个关键词。</div>
+
+  
+  <section class="tool-section tool-guide prose">
+    <h2 id="为什么做这组工具？"><a href="#为什么做这组工具？" class="headerlink" title="为什么做这组工具？"></a>为什么做这组工具？</h2><p>平时写代码或调试接口时，经常需要处理 JWT Token、配置文件、代码片段或校验安装包哈希。很多在线工具需要把内容提交到远端服务器，既担心敏感数据泄露，又经常被满屏弹窗干扰。</p>
+<p>这里的每个工具都遵循三个原则：</p>
+<ol>
+<li><strong>100% 本地浏览器计算</strong>：零后端接口、不依赖第三方 CDN 脚本，所有文本和文件均在你的浏览器内存中处理，断网后页面也能正常计算。</li>
+<li><strong>与实战笔记互相配套</strong>：针对博客里写过的计算机基础问题（如哈希算法、跨平台换行符）提供直接可用的排查与转换入口。</li>
+<li><strong>打开即用，保持克制</strong>：默认适配明暗双主题，保留常用快捷操作，没有注册门槛和干扰性按钮。</li>
+</ol>
+
+  </section>
+  
+</div>
+
+<script src="/js/tools/common.js" defer></script>
+
+    </main>
+    
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span>&copy; 2025 - 2026 kaxifa</span>
+      <span class="footer-dot">·</span>
+      <span>移动城堡</span>
+    </div>
+    <div class="footer-right">
+      
+        <a href="https://github.com/kaxifakl" target="_blank" rel="noopener noreferrer">GitHub</a>
+      
+      <a href="/sitemap.xml">Sitemap</a>
+      <button class="back-to-top" id="back-to-top" type="button" aria-label="回到顶部">回到顶部 ↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  
+<div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-dialog">
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="搜索文章标题、标签或正文内容..." autocomplete="off" spellcheck="false">
+      <button type="button" class="search-esc" id="search-close">ESC</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="search-hint">输入关键词开始搜索，支持方向键选择、回车跳转</div>
+    </div>
+  </div>
+</div>
+
+
+  
+<div class="lightbox-overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18M6 6l12 12"></path>
+    </svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 18-6-6 6-6"></path>
+    </svg>
+  </button>
+  <figure class="lightbox-stage">
+    <img id="lightbox-img" alt="图片预览">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 18 6-6-6-6"></path>
+    </svg>
+  </button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+
+
+  <script>
+    window.CASTLE_CONFIG = {
+      root: '/',
+      searchUrl: '/search.json',
+      viewsEnable: true,
+      viewsNamespace: 'kaxifa-eu-org',
+      giscusDark: 'dark_dimmed',
+      giscusLight: 'light'
+    };
+  </script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
