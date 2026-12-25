@@ -202,12 +202,12 @@
         
 
         
-        <span class="meta-item meta-views" id="page-views-wrap" hidden title="本文阅读量">
+        <span class="meta-item meta-views" id="page-views-wrap" title="本文阅读量">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          <span id="post-view-count" data-view-hit-key="p_77b29a580570"></span> 次阅读
+          <span id="post-view-count" data-view-hit-url="https://kaxifa.eu.org/%E5%9C%A8Trae%E4%B8%AD%E4%BD%BF%E7%94%A8UI%20UX%20Pro%20Max/">--</span> 次阅读
         </span>
         
       </div>
@@ -369,7 +369,8 @@
       root: '/',
       searchUrl: '/search.json',
       viewsEnable: true,
-      viewsNamespace: 'kaxifa-eu-org',
+      viewsProvider: 'vercount',
+      viewsEndpoint: 'https://events.vercount.one/api/v2/log',
       giscusDark: 'dark_dimmed',
       giscusLight: 'light'
     };

@@ -415,54 +415,78 @@
     });
   }
 
-  // 9. Per-Article View Counter (Abacus: /hit on post detail, /get on list pages)
-  if (cfg.viewsEnable && cfg.viewsNamespace) {
-    const ns = encodeURIComponent(cfg.viewsNamespace);
-    const apiBase = 'https://abacus.jasoncameron.dev';
+  // 9. Per-Article & Site Total View Counter (Vercount: POST on current page, GET on list items)
+  if (cfg.viewsEnable) {
+    const endpoint = cfg.viewsEndpoint || 'https://events.vercount.one/api/v2/log';
+    const isLocalHost =
+      /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(window.location.hostname) ||
+      window.location.protocol === 'file:';
 
-    // Detail page: increment & show
-    const hitEl = document.querySelector('[data-view-hit-key]');
-    const hitWrap = document.getElementById('page-views-wrap');
-    if (hitEl && hitWrap) {
-      const key = encodeURIComponent(hitEl.dataset.viewHitKey);
-      fetch(`${apiBase}/hit/${ns}/${key}`)
+    const formatCount = n => Number(n).toLocaleString('en-US');
+
+    const fetchVercount = (url, increment) => {
+      const req = increment
+        ? fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+          })
+        : fetch(`${endpoint}?url=${encodeURIComponent(url)}`);
+
+      return req
         .then(r => (r.ok ? r.json() : null))
-        .then(data => {
-          if (data && typeof data.value === 'number') {
-            hitEl.textContent = String(data.value);
-            hitWrap.removeAttribute('hidden');
-          }
-        })
-        .catch(() => {});
-    }
+        .then(json => (json && json.data ? json.data : null))
+        .catch(() => null);
+    };
+
+    const hitEl = document.querySelector('[data-view-hit-url]');
+    const sitePvEl = document.getElementById('site-pv-count');
+    const siteWrapEl = document.getElementById('site-views-wrap');
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    const currentUrl =
+      (hitEl && hitEl.dataset.viewHitUrl) ||
+      (canonicalEl && canonicalEl.href) ||
+      window.location.href;
+
+    const applySiteTotals = data => {
+      if (!data || !sitePvEl || typeof data.site_pv !== 'number') return;
+      sitePvEl.textContent = formatCount(data.site_pv);
+      if (siteWrapEl) {
+        siteWrapEl.title = `全站累计访问量（独立访客 ${formatCount(data.site_uv || 0)}）`;
+      }
+    };
+
+    fetchVercount(currentUrl, !isLocalHost).then(data => {
+      if (!data) return;
+      if (hitEl && typeof data.page_pv === 'number') {
+        hitEl.textContent = formatCount(data.page_pv);
+      }
+      applySiteTotals(data);
+    });
 
     // List pages (home / tag / category): read-only GET without incrementing
-    const listEls = Array.from(document.querySelectorAll('[data-view-key]'));
+    const listEls = Array.from(document.querySelectorAll('[data-view-url]'));
     if (listEls.length) {
-      const byKey = new Map();
+      const byUrl = new Map();
       listEls.forEach(el => {
-        const k = el.dataset.viewKey;
-        if (!k) return;
-        if (!byKey.has(k)) byKey.set(k, []);
-        byKey.get(k).push(el);
+        const u = el.dataset.viewUrl;
+        if (!u) return;
+        if (!byUrl.has(u)) byUrl.set(u, []);
+        byUrl.get(u).push(el);
       });
 
-      byKey.forEach((els, rawKey) => {
-        const key = encodeURIComponent(rawKey);
-        fetch(`${apiBase}/get/${ns}/${key}`)
-          .then(r => {
-            if (r.status === 404) return { value: 0 };
-            return r.ok ? r.json() : null;
-          })
-          .then(data => {
-            if (!data || typeof data.value !== 'number') return;
+      byUrl.forEach((els, url) => {
+        fetchVercount(url, false).then(data => {
+          if (!data) return;
+          if (typeof data.page_pv === 'number') {
             els.forEach(el => {
-              el.textContent = String(data.value);
-              const wrap = el.closest('[data-view-wrap]');
-              if (wrap) wrap.removeAttribute('hidden');
+              el.textContent = formatCount(data.page_pv);
             });
-          })
-          .catch(() => {});
+          }
+          if (sitePvEl && sitePvEl.textContent === '--') {
+            applySiteTotals(data);
+          }
+        });
       });
     }
   }

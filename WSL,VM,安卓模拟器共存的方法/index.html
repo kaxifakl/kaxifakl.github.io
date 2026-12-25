@@ -202,12 +202,12 @@
         
 
         
-        <span class="meta-item meta-views" id="page-views-wrap" hidden title="本文阅读量">
+        <span class="meta-item meta-views" id="page-views-wrap" title="本文阅读量">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          <span id="post-view-count" data-view-hit-key="p_24b5b1d2322d"></span> 次阅读
+          <span id="post-view-count" data-view-hit-url="https://kaxifa.eu.org/WSL,VM,%E5%AE%89%E5%8D%93%E6%A8%A1%E6%8B%9F%E5%99%A8%E5%85%B1%E5%AD%98%E7%9A%84%E6%96%B9%E6%B3%95/">--</span> 次阅读
         </span>
         
       </div>
@@ -437,7 +437,8 @@
       root: '/',
       searchUrl: '/search.json',
       viewsEnable: true,
-      viewsNamespace: 'kaxifa-eu-org',
+      viewsProvider: 'vercount',
+      viewsEndpoint: 'https://events.vercount.one/api/v2/log',
       giscusDark: 'dark_dimmed',
       giscusLight: 'light'
     };

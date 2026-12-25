@@ -720,6 +720,24 @@ img {
   color: #ffffff;
 }
 
+.author-visits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.author-visits-num {
+  font-weight: 650;
+  color: var(--text);
+}
+
 .side-card-head {
   display: flex;
   align-items: center;
