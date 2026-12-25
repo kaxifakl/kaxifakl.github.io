@@ -415,18 +415,55 @@
     });
   }
 
-  // 9. Per-Article View Counter Graceful Reveal (Vercount / Busuanzi)
-  const viewsWrap = document.getElementById('page-views-wrap');
-  const pvEl = document.getElementById('vercount_value_page_pv') || document.getElementById('busuanzi_value_page_pv');
-  if (viewsWrap && pvEl) {
-    const revealIfReady = () => {
-      const val = (pvEl.textContent || '').trim();
-      if (val && /^\d/.test(val)) {
-        viewsWrap.removeAttribute('hidden');
-      }
-    };
-    revealIfReady();
-    const obs = new MutationObserver(revealIfReady);
-    obs.observe(pvEl, { childList: true, characterData: true, subtree: true });
+  // 9. Per-Article View Counter (Abacus: /hit on post detail, /get on list pages)
+  if (cfg.viewsEnable && cfg.viewsNamespace) {
+    const ns = encodeURIComponent(cfg.viewsNamespace);
+    const apiBase = 'https://abacus.jasoncameron.dev';
+
+    // Detail page: increment & show
+    const hitEl = document.querySelector('[data-view-hit-key]');
+    const hitWrap = document.getElementById('page-views-wrap');
+    if (hitEl && hitWrap) {
+      const key = encodeURIComponent(hitEl.dataset.viewHitKey);
+      fetch(`${apiBase}/hit/${ns}/${key}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (data && typeof data.value === 'number') {
+            hitEl.textContent = String(data.value);
+            hitWrap.removeAttribute('hidden');
+          }
+        })
+        .catch(() => {});
+    }
+
+    // List pages (home / tag / category): read-only GET without incrementing
+    const listEls = Array.from(document.querySelectorAll('[data-view-key]'));
+    if (listEls.length) {
+      const byKey = new Map();
+      listEls.forEach(el => {
+        const k = el.dataset.viewKey;
+        if (!k) return;
+        if (!byKey.has(k)) byKey.set(k, []);
+        byKey.get(k).push(el);
+      });
+
+      byKey.forEach((els, rawKey) => {
+        const key = encodeURIComponent(rawKey);
+        fetch(`${apiBase}/get/${ns}/${key}`)
+          .then(r => {
+            if (r.status === 404) return { value: 0 };
+            return r.ok ? r.json() : null;
+          })
+          .then(data => {
+            if (!data || typeof data.value !== 'number') return;
+            els.forEach(el => {
+              el.textContent = String(data.value);
+              const wrap = el.closest('[data-view-wrap]');
+              if (wrap) wrap.removeAttribute('hidden');
+            });
+          })
+          .catch(() => {});
+      });
+    }
   }
 })();

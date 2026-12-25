@@ -544,6 +544,16 @@ img {
   opacity: 0.45;
 }
 
+.meta-views-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.meta-views-inline[hidden] {
+  display: none;
+}
+
 .feed-row-tags {
   display: flex;
   align-items: center;
